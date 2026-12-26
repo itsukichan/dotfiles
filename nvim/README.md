@@ -205,6 +205,7 @@ nvim/
 ## 依存ツール
 
 - [Neovim](https://neovim.io/) >= 0.11
+- [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter) >= 0.26.1 と C コンパイラー — 色付けの部品（パーサー）を入れるのに必要
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — telescope の grep 検索に必要
 - [lazygit](https://github.com/jesseduffield/lazygit) — lazygit.nvim に必要
 - 各フォーマッター（prettier, stylua, black 等）
