@@ -1,0 +1,9 @@
+# .gitconfig.local にコピーして、自分の値に書き換える（git には入れない）。
+[user]
+	name = your-name
+	email = your-id+your-name@users.noreply.github.com
+[github]
+	user = your-name
+# SSH の接続先に別名を使うときだけ、~/.ssh/config の Host と合わせて書く。
+# [url "my-alias:your-name/"]
+# 	insteadOf = git@github.com:your-name/
