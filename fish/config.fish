@@ -18,8 +18,7 @@ switch (uname)
         source $config_dir/config-linux.fish
 end
 
-set -gx VOLTA_HOME $HOME/.volta
-set -gx PATH $HOME/.cargo/bin $VOLTA_HOME/bin $PATH
+set -gx PATH $HOME/.cargo/bin $PATH
 fish_add_path $HOME/.antigravity-ide/antigravity-ide/bin $HOME/.antigravity/antigravity/bin
 set -gx PATH $HOME/.local/bin $PATH
 
