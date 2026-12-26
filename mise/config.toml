@@ -9,6 +9,9 @@ python = "3.14.11"
 ruby = { version = "4.0.10", postinstall = "gem install solargraph --no-document || echo 'solargraph が入りませんでした。あとで gem install solargraph を実行してください'" }
 # 毎朝の自動処理が使う。上げるときは、先にその処理で動くかを確かめる
 "npm:@openai/codex" = "0.178.0"
+"npm:live-server" = "1.2.2"
+# どこでも tsc を使うため。リポジトリの中では、そのリポジトリの TypeScript を使う
+"npm:typescript" = "7.1.2"
 
 [settings]
 # リポジトリの .node-version と .nvmrc を読む
