@@ -169,6 +169,7 @@ nvim/
 ## 対応言語 (LSP)
 
 足りないものは、起動時に [mason.nvim](https://github.com/mason-org/mason.nvim) が入れる。
+Ruby の solargraph だけは、mise が Ruby を入れるときに一緒に入れる（`mise/config.toml`）。Ruby の版を上げても、入れ直しは要らない。
 
 | 言語 | LSP サーバー |
 |------|-------------|

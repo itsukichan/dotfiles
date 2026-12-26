@@ -1,4 +1,6 @@
 [tools]
 go = "1.27.5"
 python = "3.14.11"
-ruby = "4.0.10"
+# Ruby を入れるたびに、その版へ solargraph（Neovim の Ruby 用の言語サーバー）も入れる。
+# solargraph で失敗しても、Ruby は入る
+ruby = { version = "4.0.10", postinstall = "gem install solargraph --no-document || echo 'solargraph が入りませんでした。あとで gem install solargraph を実行してください'" }
