@@ -12,47 +12,40 @@ return {
     "williamboman/mason-lspconfig.nvim",
     dependencies = { "williamboman/mason.nvim", "neovim/nvim-lspconfig" },
     config = function()
-      require("mason-lspconfig").setup({
-        ensure_installed = {
-          "html",
-          "cssls",
-          "ts_ls",
-          "rust_analyzer",
-          "pyright",
-          "gopls",
-          "lua_ls",
-          "bashls",
-          "jsonls",
-          "yamlls",
-          "dockerls",
-          "tailwindcss",
-          "intelephense",
-          "vue_ls",
-          "astro",
-          "emmet_ls",
-        },
+      -- ここにあるものは、入っていなければ自動で入る。外すときは、この一覧からも消す
+      local servers = {
+        -- Web
+        "html", "cssls", "cssmodules_ls", "ts_ls", "eslint", "tailwindcss",
+        "astro", "vue_ls", "emmet_language_server",
+        -- ほかの言語
+        "rust_analyzer", "pyright", "ruff", "gopls", "solargraph", "lua_ls", "bashls",
+        -- 設定ファイルと文書
+        "jsonls", "yamlls", "taplo", "dockerls", "docker_compose_language_service", "marksman",
+      }
+
+      vim.lsp.config("*", {
+        capabilities = require("cmp_nvim_lsp").default_capabilities(),
       })
 
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
-
-      local servers = { "html", "cssls", "ts_ls", "rust_analyzer", "pyright", "gopls", "lua_ls", "bashls", "jsonls", "yamlls", "dockerls", "tailwindcss", "intelephense", "astro", "emmet_ls" }
-      for _, server in ipairs(servers) do
-        vim.lsp.config(server, {
-          capabilities = capabilities,
-        })
-        vim.lsp.enable(server)
-      end
-
-      -- vue_ls: hybridMode を無効にして単独動作させる
-      vim.lsp.config("vue_ls", {
-        capabilities = capabilities,
+      -- Vue ファイルの中の TypeScript は、vue_ls が ts_ls に任せる。
+      -- そのため、ts_ls に Vue 用のプラグインを足す
+      vim.lsp.config("ts_ls", {
+        filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
         init_options = {
-          vue = {
-            hybridMode = false,
+          hostInfo = "neovim",
+          plugins = {
+            {
+              name = "@vue/typescript-plugin",
+              location = vim.fn.stdpath("data")
+                .. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
+              languages = { "vue" },
+            },
           },
         },
       })
-      vim.lsp.enable("vue_ls")
+
+      require("mason-lspconfig").setup({ ensure_installed = servers })
+      vim.lsp.enable(servers)
     end,
   },
 

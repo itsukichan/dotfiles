@@ -168,24 +168,28 @@ nvim/
 
 ## 対応言語 (LSP)
 
+足りないものは、起動時に [mason.nvim](https://github.com/mason-org/mason.nvim) が入れる。
+
 | 言語 | LSP サーバー |
 |------|-------------|
 | HTML | html |
-| CSS | cssls |
-| JavaScript / TypeScript | ts_ls |
+| CSS | cssls, cssmodules_ls |
+| JavaScript / TypeScript | ts_ls, eslint |
+| Vue | vue_ls（TypeScript の部分は ts_ls） |
+| Astro | astro |
+| Tailwind CSS | tailwindcss |
+| Emmet | emmet_language_server |
 | Rust | rust_analyzer |
-| Python | pyright |
+| Python | pyright, ruff |
 | Go | gopls |
+| Ruby | solargraph |
 | Lua | lua_ls |
 | Bash / Zsh | bashls |
 | JSON | jsonls |
-| YAML | yamlls |
+| YAML | yamlls, docker_compose_language_service |
+| TOML | taplo |
 | Dockerfile | dockerls |
-| Tailwind CSS | tailwindcss |
-| PHP | intelephense |
-| Vue | vue_ls |
-| Astro | astro |
-| Emmet | emmet_ls |
+| Markdown | marksman |
 
 ## 自動フォーマッター (conform.nvim)
 
@@ -195,12 +199,11 @@ nvim/
 |------|---------------|
 | JS / TS / HTML / CSS / JSON / YAML / Markdown | prettier |
 | Lua | stylua |
-| Python | black |
+| Python | ruff |
 | Rust | rustfmt |
 | Go | gofmt |
-| PHP | php_cs_fixer |
 
-> フォーマッターは別途インストールが必要（`:Mason` または `brew install` 等）
+> prettier と stylua は `:MasonInstall prettier stylua` で入れる。ruff は LSP と一緒に入る。rustfmt と gofmt は言語に付いてくる
 
 ## 依存ツール
 
@@ -208,4 +211,4 @@ nvim/
 - [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter) >= 0.26.1 と C コンパイラー — 色付けの部品（パーサー）を入れるのに必要
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — telescope の grep 検索に必要
 - [lazygit](https://github.com/jesseduffield/lazygit) — lazygit.nvim に必要
-- 各フォーマッター（prettier, stylua, black 等）
+- 各フォーマッター（prettier, stylua 等）
