@@ -9,6 +9,7 @@ cask "wezterm@nightly"
 
 # エディター
 brew "neovim"
+brew "tree-sitter-cli" # Neovim の色付けの部品を組み立てる
 
 # Git
 brew "git"
