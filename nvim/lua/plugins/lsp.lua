@@ -18,7 +18,7 @@ return {
         "html", "cssls", "cssmodules_ls", "ts_ls", "eslint", "tailwindcss",
         "astro", "vue_ls", "emmet_language_server",
         -- ほかの言語
-        "rust_analyzer", "pyright", "ruff", "gopls", "solargraph", "lua_ls", "bashls",
+        "rust_analyzer", "pyright", "ruff", "gopls", "lua_ls", "bashls",
         -- 設定ファイルと文書
         "jsonls", "yamlls", "taplo", "dockerls", "docker_compose_language_service", "marksman",
       }
@@ -46,6 +46,10 @@ return {
 
       require("mason-lspconfig").setup({ ensure_installed = servers })
       vim.lsp.enable(servers)
+
+      -- solargraph は Ruby の版ごとに要るので、Mason ではなく mise が Ruby と一緒に入れる
+      -- （mise/config.toml の postinstall）
+      vim.lsp.enable("solargraph")
     end,
   },
 
