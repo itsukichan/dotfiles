@@ -12,10 +12,9 @@ return {
         yaml = { "prettier" },
         markdown = { "prettier" },
         lua = { "stylua" },
-        python = { "black" },
+        python = { "ruff_format" },
         rust = { "rustfmt" },
         go = { "gofmt" },
-        php = { "php_cs_fixer" },
       },
       -- 保存時に自動フォーマット
       format_on_save = {
