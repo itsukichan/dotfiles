@@ -1,5 +1,5 @@
 # `brew bundle --file=~/dotfiles/Brewfile` でまとめて入れる。
-# 言語（Go / Python / Ruby など）は mise/config.toml で管理する。
+# 言語（Go / Node / Python / Ruby など）は mise/config.toml で管理する。
 
 # シェルとターミナル
 brew "fish"

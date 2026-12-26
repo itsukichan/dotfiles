@@ -9,7 +9,7 @@
 | `fish/`                    | Fish shell の設定                                          |
 | `nvim/`                    | Neovim の設定（lazy.nvim。[キーマップ一覧](nvim/README.md)） |
 | `wezterm/`                 | WezTerm の設定（[キー一覧](wezterm/README.md)）            |
-| `mise/`                    | 言語の版（Go / Python / Ruby）                             |
+| `mise/`                    | 言語の版（Go / Node / Python / Ruby）                      |
 | `Brewfile`                 | Homebrew で入れるツールの一覧                              |
 | `.config/git/`             | Git の共通設定                                             |
 | `.gitconfig`               | Git の設定とエイリアス                                     |

@@ -41,7 +41,7 @@ if test -f $config_dir/config-local.fish
     source $config_dir/config-local.fish
 end
 
-# python / go / ruby は mise でそろえる（PATH を足す行より後に置く）
+# node / python / go / ruby は mise でそろえる（PATH を足す行より後に置く）
 if type -q mise
     if status is-interactive
         mise activate fish | source
