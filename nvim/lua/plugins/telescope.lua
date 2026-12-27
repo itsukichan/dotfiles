@@ -4,6 +4,8 @@ return {
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 	},
+	-- 起動画面（dashboard）が :Telescope を直接呼ぶので、コマンドでも読み込む
+	cmd = "Telescope",
 	keys = {
 		{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
 		{ "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Grep text" },
