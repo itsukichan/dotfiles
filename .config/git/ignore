@@ -1,1 +1,17 @@
+# 全リポジトリで無視するもの。OS・エディタ・個人の設定だけを書く。
+# ビルド結果や言語ごとのものは、各リポジトリの .gitignore に書く。
+
+# macOS
+.DS_Store
+
+# エディタ
+*~
+*.sw[po]
+Session.vim
+.netrwhist
+.obsidian/
+
+# 個人用の設定
+.zshrc.local
 **/.claude/settings.local.json
+**/.claude/.cc-writes/
