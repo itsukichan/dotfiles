@@ -41,3 +41,6 @@ brew "yt-dlp"
 
 # 画面にキー入力を表示する
 cask "keycastr"
+
+# ローカルLLM を動かす
+cask "ollama-app"
