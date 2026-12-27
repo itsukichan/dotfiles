@@ -32,13 +32,26 @@ link() {
     echo "リンク: $dst -> $src"
 }
 
-# 名前やメールは git に入れないので、なければひな形から作る
-if [ ! -e "$DOTFILES_DIR/.gitconfig.local" ]; then
-    if [ -f "$HOME/.gitconfig.local" ]; then
-        cp "$HOME/.gitconfig.local" "$DOTFILES_DIR/.gitconfig.local"
+# 使わなくなった場所のファイルを、消さずに退避する
+retire() {
+    local old="$1"
+    if [ -e "$old" ] || [ -L "$old" ]; then
+        mkdir -p "$BACKUP_DIR"
+        mv "$old" "$BACKUP_DIR/"
+        echo "退避: $old -> $BACKUP_DIR/"
+    fi
+}
+
+# 名前やメールは git に入れないので、なければ前の場所かひな形から作る
+GIT_LOCAL="$DOTFILES_DIR/.config/git/config.local"
+if [ ! -e "$GIT_LOCAL" ]; then
+    if [ -f "$DOTFILES_DIR/.gitconfig.local" ]; then
+        cp "$DOTFILES_DIR/.gitconfig.local" "$GIT_LOCAL"
+    elif [ -f "$HOME/.gitconfig.local" ]; then
+        cp "$HOME/.gitconfig.local" "$GIT_LOCAL"
     else
-        cp "$DOTFILES_DIR/.gitconfig.local.example" "$DOTFILES_DIR/.gitconfig.local"
-        echo "要編集: $DOTFILES_DIR/.gitconfig.local に名前とメールを書いてください"
+        cp "$GIT_LOCAL.example" "$GIT_LOCAL"
+        echo "要編集: $GIT_LOCAL に名前とメールを書いてください"
     fi
 fi
 
@@ -49,9 +62,10 @@ link "$DOTFILES_DIR/wezterm" "$HOME/.config/wezterm"
 link "$DOTFILES_DIR/mise" "$HOME/.config/mise"
 link "$DOTFILES_DIR/.config/git" "$HOME/.config/git"
 
-# ~/ 直下
-link "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
-link "$DOTFILES_DIR/.gitconfig.local" "$HOME/.gitconfig.local"
-link "$DOTFILES_DIR/.gitignore" "$HOME/.gitignore"
+# git の設定は ~/.config/git にまとめたので、~/ 直下の古いものは退避する
+# （~/.gitconfig が残っていると、git はそちらを優先する）
+retire "$HOME/.gitconfig"
+retire "$HOME/.gitconfig.local"
+retire "$HOME/.gitignore"
 
 echo "完了しました (OS: $OS)"

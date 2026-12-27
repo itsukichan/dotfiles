@@ -11,10 +11,9 @@
 | `wezterm/`                 | WezTerm の設定（[キー一覧](wezterm/README.md)）            |
 | `mise/`                    | 言語の版（Go / Node / Python / Ruby）                      |
 | `Brewfile`                 | Homebrew で入れるツールの一覧                              |
-| `.config/git/`             | Git の共通設定                                             |
-| `.gitconfig`               | Git の設定とエイリアス                                     |
-| `.gitconfig.local.example` | 名前とメールのひな形（実物の `.gitconfig.local` は git に入れない） |
-| `.gitignore`               | グローバル gitignore                                       |
+| `.config/git/config`       | Git の設定とエイリアス                                     |
+| `.config/git/ignore`       | 全リポジトリで無視するファイル                             |
+| `.config/git/config.local.example` | 名前とメールのひな形（実物の `config.local` は git に入れない） |
 
 `~/.zshrc` などの zsh と bash の設定は、ここでは管理していません。
 
@@ -32,7 +31,7 @@ mise install
 
 - `setup.sh` は、設定ファイルの場所からこのリポジトリへリンクを張ります。何度実行しても同じ結果になります。
 - すでにあるファイルは消さずに、`~/.dotfiles-backup/` へ移します。
-- はじめて使う Mac では、`.gitconfig.local` に自分の名前とメールを書きます。
+- はじめて使う Mac では、`.config/git/config.local` に自分の名前とメールを書きます。
 - API キーなどの秘密の値は、このリポジトリに書かないでください。
 
 ログインシェルを fish に変えるときは、次を実行します。

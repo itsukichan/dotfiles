@@ -1,12 +1,12 @@
-# 名前とメールは ~/.gitconfig.local に書く（ひな形は .gitconfig.local.example）
+# 名前とメールは同じ場所の config.local に書く（ひな形は config.local.example）
+# 全リポジトリで無視するファイルは ignore に書く（git が標準で読む場所）
 [include]
-	path = ~/.gitconfig.local
+	path = config.local
 
 [init]
 	defaultBranch = main
 [core]
 	editor = nvim
-	excludesfile = ~/.gitignore
 	ignorecase = false
 [push]
 	default = simple
