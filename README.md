@@ -69,3 +69,5 @@ WezTerm は `wezterm.target_triple` で macOS 固有の設定を分岐してい�
 `fish/` にあるプロンプト [tide](https://github.com/IlanCosman/tide) は MIT License です（[fish/LICENSE-tide.md](fish/LICENSE-tide.md)）。
 
 WezTerm の設定は、[mozumasu さんの記事](https://zenn.dev/mozumasu/articles/mozumasu-wezterm-customization) を元にしています。
+
+fish の設定は、[craftzdog さんの dotfiles](https://github.com/craftzdog/dotfiles) を参考にしています。
