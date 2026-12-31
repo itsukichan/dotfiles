@@ -2,7 +2,7 @@
 go = "1.27.5"
 node = "26.15.1"
 # packageManager の指定があるリポジトリでは、pnpm がその版に切り替わる
-pnpm = "12.30.1"
+pnpm = "12.31.0"
 python = "3.14.11"
 # Ruby を入れるたびに、その版へ solargraph（Neovim の Ruby 用の言語サーバー）も入れる。
 # solargraph で失敗しても、Ruby は入る
